@@ -140,6 +140,13 @@ populateFilter();
 renderDivisions();
 renderTeam();
 
+// The hero numbers come from the same arrays that build the sections, so they
+// cannot drift away from what is actually listed below.
+const divisionMetric = document.querySelector("#metric-divisions");
+const memberMetric = document.querySelector("#metric-members");
+if (divisionMetric) divisionMetric.textContent = String(divisions.length);
+if (memberMetric) memberMetric.textContent = String(team.length);
+
 divisionFilter.addEventListener("change", (event) => {
   renderTeam(event.target.value);
 });
